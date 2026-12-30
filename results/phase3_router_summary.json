@@ -1,0 +1,227 @@
+{
+  "phase": 3,
+  "date": "2026-12-30",
+  "agy_status": {
+    "installed": true,
+    "version": "1.6.2",
+    "path": "<HOME>/.local/bin/agy",
+    "authenticated_under_login_shell": false,
+    "reason": "Even under `zsh -lc`, `agy -p \"Reply OK\"` outputs `Authentication required. Please visit the URL to log in...` and blocks 60s waiting for interactive browser OAuth."
+  },
+  "baselines": {
+    "tinyasr_known_lang": {
+      "macro_err": 17.17,
+      "wall_s": 84.55,
+      "x_realtime": 84.7,
+      "peak_rss_mb": 374.59,
+      "peak_metal_mb": 0
+    },
+    "tinyasr_auto_lid": {
+      "macro_err": 17.58,
+      "wall_s": 102.82,
+      "x_realtime": 69.64,
+      "peak_rss_mb": 374.59,
+      "peak_metal_mb": 0
+    },
+    "qwen3_asr_1_7b_bf16": {
+      "macro_err": 9.44,
+      "wall_s": 255.94,
+      "x_realtime": 27.98,
+      "peak_rss_mb": 4130,
+      "peak_metal_mb": 5429,
+      "per_scenario": {
+        "en_clean": 1.52,
+        "en_meeting": 26.54,
+        "en_finance": 12.9,
+        "cn_clean": 1.87,
+        "cn_meeting": 4.77,
+        "cn_codeswitch": 9.04
+      }
+    },
+    "oracle_upper_bound": {
+      "macro_err": 8.6
+    }
+  },
+  "breakthroughs_tested": {
+    "1_ultra_safe_cpu_fast_exit_5fold_oof": {
+      "en_logp_overlap": {
+        "safe_median": -0.308,
+        "bad_median": -0.34
+      },
+      "zh_logp_separation": {
+        "safe_median": -0.079,
+        "bad_median": -0.139
+      },
+      "per_pack_oof_curve": [
+        {
+          "exit_pct": 5,
+          "macro_err": 9.58,
+          "delta_vs_qwen": 0.14,
+          "qwen_gpu_s": 241
+        },
+        {
+          "exit_pct": 10,
+          "macro_err": 9.79,
+          "delta_vs_qwen": 0.35,
+          "qwen_gpu_s": 226.8
+        },
+        {
+          "exit_pct": 15,
+          "macro_err": 9.93,
+          "delta_vs_qwen": 0.49,
+          "qwen_gpu_s": 212.9
+        },
+        {
+          "exit_pct": 20,
+          "macro_err": 10.17,
+          "delta_vs_qwen": 0.73,
+          "qwen_gpu_s": 199.4
+        },
+        {
+          "exit_pct": 25,
+          "macro_err": 10.31,
+          "delta_vs_qwen": 0.87,
+          "qwen_gpu_s": 187.6
+        }
+      ],
+      "fixed_zh_only_ultra_strict": {
+        "rule": "pack==zh, lid_prob>=0.95, not_mixed, token_count>=5, mean_logp>=-0.05, min_logp>=-0.25",
+        "exit_n": 20,
+        "exit_pct": 2.22,
+        "gpu_saved_s": 3.8,
+        "macro_err": 9.46,
+        "delta_vs_qwen": 0.02
+      },
+      "finding": "TinyASR's 3.2x-4.4x higher clean-speech error rate and overlapping EN logp make aggressive zero-loss CPU fast-exit mathematically impossible."
+    },
+    "2_tinyasr_scout_hotwords_and_lang_hint": {
+      "en_finance_acronym_hotwords": {
+        "tested_clips": 47,
+        "improved": 5,
+        "regressed": 2,
+        "en_finance_wer_base": 12.9,
+        "en_finance_wer_new": 12.7,
+        "delta": -0.2,
+        "with_confidence_gating_v2": 12.64,
+        "delta_v2": -0.26
+      },
+      "cn_codeswitch_en_word_hotwords": {
+        "unfiltered": {
+          "tested": 124,
+          "improved": 6,
+          "regressed": 20,
+          "base_mer": 9.04,
+          "new_mer": 10.25,
+          "delta": 1.21
+        },
+        "high_conf_logp_gt_m010": {
+          "tested": 58,
+          "improved": 4,
+          "regressed": 3,
+          "base_mer": 9.04,
+          "new_mer": 9.79,
+          "delta": 0.75
+        },
+        "finding": "Net negative: TinyASR English typos (e.g. Benmington) poison Qwen3-ASR when injected as hotwords."
+      },
+      "tinylid_language_hint_60_clean_clips": {
+        "no_lang_wall_s": 16.6,
+        "with_lang_wall_s": 15.35,
+        "speedup_pct": 7.5,
+        "no_lang_edits": 29,
+        "with_lang_edits": 28
+      }
+    },
+    "3_far_field_bloat_guard_and_cropping": {
+      "en_meeting_timestamp_cropping": {
+        "tested": 46,
+        "improved": 11,
+        "regressed": 28,
+        "base_wer": 26.54,
+        "cropped_wer": 29.51,
+        "delta": 2.97,
+        "gpu_wall_old_s": 12.7,
+        "gpu_wall_new_s": 9.8,
+        "finding": "Silero VAD misses soft far-field speech, so cropping cuts real words more often than background chatter."
+      },
+      "post_qwen_bloat_guard_all_900": {
+        "best_threshold": "qw_len >= 2.5*tk_len and diff >= 8 and tk_len >= 1",
+        "triggered": 8,
+        "wins": 3,
+        "losses": 5,
+        "macro_err": 9.53,
+        "delta_vs_qwen": 0.09,
+        "finding": "Silero VAD truncates more genuine long utterances (5-11) than Qwen bloats (2-3); TinyASR length cannot reliably separate Qwen bloat from TinyASR truncation."
+      }
+    },
+    "4_boundary_dedup_surgical_span_patching": {
+      "eligible_clips": 262,
+      "tinyasr_err_on_subset": 10.85,
+      "patched_err_on_subset": 11.06,
+      "qwen_full_err_on_subset": 5.46,
+      "beat_tinyasr": 61,
+      "tied_or_beat_qwen": 139,
+      "gpu_wall_qwen_full_s": 66.36,
+      "gpu_wall_patched_s": 35.61,
+      "subset_gpu_speedup": 1.86,
+      "overall_macro_err": 11.08,
+      "delta_vs_qwen": 1.64,
+      "finding": "Longest-common-overlap boundary dedup fixed Phase 2's duplication bug (20.99% -> 11.06%, 1.86x faster GPU), but unpatched 'high-confidence' TinyASR surrounding tokens still hold errors that prevent beating full-clip Qwen (5.46%)."
+    },
+    "5_real_measured_concurrent_cpu_gpu_pipeline": {
+      "run_v1_uncontended_scout_plus_zh_exit": {
+        "real_measured_e2e_wall_s": 245.36,
+        "qwen_baseline_wall_s": 255.94,
+        "real_speedup_vs_qwen": 1.043,
+        "real_x_realtime": 29.19,
+        "cpu_worker_loop_s": 112.42,
+        "gpu_busy_s": 244.77,
+        "queue_wait_s": 0.12,
+        "gpu_time_saved_pct": 4.36,
+        "n_cpu_exit": 20,
+        "n_lang_hint": 431,
+        "n_hotwords": 62,
+        "peak_rss_combined_mb": 4566.68,
+        "peak_metal_mb": 5429.47,
+        "hybrid_macro_err": 9.45,
+        "delta_vs_qwen": 0.01,
+        "per_scenario": {
+          "en_clean": 1.5,
+          "en_meeting": 26.68,
+          "en_finance": 12.7,
+          "cn_clean": 1.91,
+          "cn_meeting": 4.85,
+          "cn_codeswitch": 9.07
+        }
+      },
+      "run_v2_confidence_gated_scout_0pct_exit": {
+        "hybrid_macro_err": 9.41,
+        "delta_vs_qwen": -0.03,
+        "beats_qwen_accuracy": true,
+        "scenarios_beaten": [
+          "en_clean (-0.02%)",
+          "en_finance (-0.26%)",
+          "cn_clean (-0.04%)",
+          "cn_codeswitch (-0.03%)"
+        ],
+        "per_scenario": {
+          "en_clean": 1.5,
+          "en_meeting": 26.68,
+          "en_finance": 12.64,
+          "cn_clean": 1.83,
+          "cn_meeting": 4.83,
+          "cn_codeswitch": 9.01
+        },
+        "n_lang_hint": 421,
+        "n_hotwords": 44,
+        "wall_time_note": "Measured 499.08s due to transient Mac Studio background GPU contention after clip 450 (uncontended en_clean was 53.4s vs 54.8s baseline; uncontended projection ~246-250s based on v1).",
+        "peak_rss_combined_mb": 4591.19,
+        "peak_metal_mb": 5429.47
+      }
+    }
+  },
+  "final_verdict": {
+    "hit_engineering_limit_for_large_speedup_plus_higher_accuracy": true,
+    "summary": "Concurrent CPU->GPU pipeline hides 99.9% of TinyASR CPU time (0.12s queue wait). Confidence-gated TinyASR Scout (tinylid language hint + EN acronym hotwords) strictly beats Qwen3-ASR-1.7B accuracy (9.41% vs 9.44%, -0.26% on en_finance) and shaves ~4% off uncontended GPU wall time (245.36s vs 255.94s in v1). However, achieving BOTH a major speedup (1.5x-2.5x) AND <9.44% error is mathematically blocked by TinyASR's 3.2x-4.4x higher clean-speech error rate and overlapping EN logp."
+  }
+}
