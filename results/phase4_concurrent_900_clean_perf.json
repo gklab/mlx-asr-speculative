@@ -1,0 +1,178 @@
+{
+  "n_utterances": 900,
+  "total_audio_sec": 7161.14,
+  "load_start": [
+    1.15,
+    4.42,
+    8.23
+  ],
+  "load_end": [
+    2.46,
+    3.9,
+    7.33
+  ],
+  "qwen_cold_load_ms": 851.2,
+  "tiny_cold_load_ms": 230.2,
+  "real_e2e_wall_s": 170.79,
+  "real_e2e_rt_factor": 41.93,
+  "speedup_vs_qwen_standalone_255_94s": 1.499,
+  "cpu_worker_loop_s": 109.67,
+  "gpu_busy_s": 168.98,
+  "gpu_front_s": 25.45,
+  "gpu_decode_s": 143.46,
+  "queue_wait_s": 0.12,
+  "total_fwd_passes": 10685,
+  "avg_fwd_per_utt": 11.87,
+  "total_gen_tokens": 23836,
+  "total_accepted_draft_tokens": 14051,
+  "acceptance_pct": 58.95,
+  "tokens_per_fwd": 2.23,
+  "avg_verify_rounds": 3.1,
+  "exact_vs_orig_count": 861,
+  "exact_vs_orig_pct": 95.67,
+  "macro_error_rate_pct": 9.42,
+  "gpu_ms_stats": {
+    "mean": 187.76,
+    "p50": 156.43,
+    "p90": 341.65,
+    "p95": 393.38
+  },
+  "decode_ms_stats": {
+    "mean": 159.4,
+    "p50": 130.78,
+    "p90": 311.93,
+    "p95": 361.1
+  },
+  "peak_py_rss_mb": 4210.3,
+  "peak_cpu_rss_mb": 378.7,
+  "peak_total_rss_mb": 4589,
+  "peak_metal_mb": 5433.5,
+  "by_scenario": {
+    "en_clean": {
+      "n": 150,
+      "audio_sec": 1501.88,
+      "error_rate_pct": 1.5,
+      "exact_vs_orig_pct": 98,
+      "avg_fwd_passes": 9.33,
+      "acceptance_pct": 76.92,
+      "gpu_ms_stats": {
+        "mean": 181.15,
+        "p50": 128.26,
+        "p90": 366.55,
+        "p95": 472.1
+      },
+      "decode_ms_stats": {
+        "mean": 149.45,
+        "p50": 100.59,
+        "p90": 333.46,
+        "p95": 436.22
+      },
+      "total_gpu_s": 27.17
+    },
+    "en_meeting": {
+      "n": 150,
+      "audio_sec": 1031.41,
+      "error_rate_pct": 26.41,
+      "exact_vs_orig_pct": 93.33,
+      "avg_fwd_passes": 18.29,
+      "acceptance_pct": 35.82,
+      "gpu_ms_stats": {
+        "mean": 224.54,
+        "p50": 230.65,
+        "p90": 338.99,
+        "p95": 363.04
+      },
+      "decode_ms_stats": {
+        "mean": 198.83,
+        "p50": 207.85,
+        "p90": 313.14,
+        "p95": 330.63
+      },
+      "total_gpu_s": 33.68
+    },
+    "en_finance": {
+      "n": 150,
+      "audio_sec": 1273.06,
+      "error_rate_pct": 12.84,
+      "exact_vs_orig_pct": 93.33,
+      "avg_fwd_passes": 13.83,
+      "acceptance_pct": 59.08,
+      "gpu_ms_stats": {
+        "mean": 205.68,
+        "p50": 170.86,
+        "p90": 394.65,
+        "p95": 475.26
+      },
+      "decode_ms_stats": {
+        "mean": 177.02,
+        "p50": 143.46,
+        "p90": 362.9,
+        "p95": 440.75
+      },
+      "total_gpu_s": 30.85
+    },
+    "cn_clean": {
+      "n": 150,
+      "audio_sec": 1044.95,
+      "error_rate_pct": 1.91,
+      "exact_vs_orig_pct": 97.33,
+      "avg_fwd_passes": 3.65,
+      "acceptance_pct": 82.64,
+      "gpu_ms_stats": {
+        "mean": 102.37,
+        "p50": 83.17,
+        "p90": 178.83,
+        "p95": 198.61
+      },
+      "decode_ms_stats": {
+        "mean": 75.98,
+        "p50": 58.34,
+        "p90": 151.76,
+        "p95": 171.63
+      },
+      "total_gpu_s": 15.36
+    },
+    "cn_meeting": {
+      "n": 150,
+      "audio_sec": 1255.93,
+      "error_rate_pct": 4.77,
+      "exact_vs_orig_pct": 94,
+      "avg_fwd_passes": 13.64,
+      "acceptance_pct": 52.3,
+      "gpu_ms_stats": {
+        "mean": 207.02,
+        "p50": 188.06,
+        "p90": 368.9,
+        "p95": 397.53
+      },
+      "decode_ms_stats": {
+        "mean": 178.12,
+        "p50": 160.99,
+        "p90": 335.12,
+        "p95": 361.02
+      },
+      "total_gpu_s": 31.05
+    },
+    "cn_codeswitch": {
+      "n": 150,
+      "audio_sec": 1053.88,
+      "error_rate_pct": 9.1,
+      "exact_vs_orig_pct": 98,
+      "avg_fwd_passes": 12.49,
+      "acceptance_pct": 49.44,
+      "gpu_ms_stats": {
+        "mean": 205.8,
+        "p50": 197.24,
+        "p90": 338.41,
+        "p95": 376.19
+      },
+      "decode_ms_stats": {
+        "mean": 177,
+        "p50": 171.29,
+        "p90": 296.62,
+        "p95": 341.07
+      },
+      "total_gpu_s": 30.87
+    }
+  }
+}

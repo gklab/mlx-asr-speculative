@@ -1,0 +1,717 @@
+{
+  "meta": {
+    "n_utts": 180,
+    "load_start": [
+      2.93,
+      6.79,
+      9.74
+    ],
+    "load_end": [
+      1.69,
+      5.16,
+      8.73
+    ],
+    "wall_sec": 111.92
+  },
+  "overall": {
+    "n": 180,
+    "total_audio_sec": 1452.41,
+    "total_front_ms": 5019.73,
+    "total_tiny_ms": 24808.96,
+    "baseline": {
+      "err_rate_pct": 8.678,
+      "total_decode_ms": 46089.62,
+      "total_e2e_ms": 51109.35,
+      "mean_e2e_ms": 283.94,
+      "x_realtime": 28.42,
+      "total_fwd_passes": 5048,
+      "mean_fwd_passes": 28.04,
+      "total_gen_tokens": 4868,
+      "tok_per_fwd_pass": 0.96,
+      "finalization_latency_ms": {
+        "mean": 283.94,
+        "p50": 260.94,
+        "p90": 405.34,
+        "p95": 516.27
+      },
+      "decode_latency_ms": {
+        "mean": 256.05,
+        "p50": 236.57,
+        "p90": 373.27,
+        "p95": 469.69
+      },
+      "exact_vs_orig_pct": 95.56,
+      "macro_err_rate_pct": 9.104
+    },
+    "mode_a": {
+      "err_rate_pct": 8.767,
+      "total_decode_ms": 32168.26,
+      "total_e2e_ms": 37187.98,
+      "mean_e2e_ms": 206.6,
+      "x_realtime": 39.06,
+      "total_fwd_passes": 3166,
+      "mean_fwd_passes": 17.59,
+      "total_gen_tokens": 4864,
+      "tok_per_fwd_pass": 1.54,
+      "finalization_latency_ms": {
+        "mean": 206.6,
+        "p50": 185.34,
+        "p90": 333.9,
+        "p95": 439.18
+      },
+      "decode_latency_ms": {
+        "mean": 178.71,
+        "p50": 162.7,
+        "p90": 303.44,
+        "p95": 402.87
+      },
+      "accepted_draft_tokens": 1878,
+      "accepted_pct": 38.61,
+      "mean_verify_rounds": 1,
+      "exact_match_pct": 95,
+      "exact_match_count": "171/180",
+      "decoder_speedup": 1.433,
+      "e2e_concurrent_speedup": 1.374,
+      "e2e_serial_speedup": 0.824,
+      "fwd_pass_reduction_pct": 37.28,
+      "macro_err_rate_pct": 9.21
+    },
+    "mode_b": {
+      "err_rate_pct": 8.745,
+      "total_decode_ms": 28067.35,
+      "total_e2e_ms": 33087.08,
+      "mean_e2e_ms": 183.82,
+      "x_realtime": 43.9,
+      "total_fwd_passes": 2225,
+      "mean_fwd_passes": 12.36,
+      "total_gen_tokens": 4870,
+      "tok_per_fwd_pass": 2.19,
+      "finalization_latency_ms": {
+        "mean": 183.82,
+        "p50": 160.13,
+        "p90": 335.58,
+        "p95": 371.76
+      },
+      "decode_latency_ms": {
+        "mean": 155.93,
+        "p50": 133.64,
+        "p90": 305.67,
+        "p95": 331.84
+      },
+      "accepted_draft_tokens": 2825,
+      "accepted_pct": 58.01,
+      "mean_verify_rounds": 3.09,
+      "exact_match_pct": 96.67,
+      "exact_match_count": "174/180",
+      "decoder_speedup": 1.642,
+      "e2e_concurrent_speedup": 1.545,
+      "e2e_serial_speedup": 0.883,
+      "fwd_pass_reduction_pct": 55.92,
+      "macro_err_rate_pct": 9.185
+    }
+  },
+  "by_scenario": {
+    "cn_clean": {
+      "n": 30,
+      "total_audio_sec": 210.28,
+      "total_front_ms": 755.64,
+      "total_tiny_ms": 3755.98,
+      "baseline": {
+        "err_rate_pct": 1.894,
+        "total_decode_ms": 4784.02,
+        "total_e2e_ms": 5539.66,
+        "mean_e2e_ms": 184.66,
+        "x_realtime": 37.96,
+        "total_fwd_passes": 489,
+        "mean_fwd_passes": 16.3,
+        "total_gen_tokens": 459,
+        "tok_per_fwd_pass": 0.94,
+        "finalization_latency_ms": {
+          "mean": 184.66,
+          "p50": 186.46,
+          "p90": 230.51,
+          "p95": 235.28
+        },
+        "decode_latency_ms": {
+          "mean": 159.47,
+          "p50": 159.42,
+          "p90": 196.99,
+          "p95": 201.67
+        },
+        "exact_vs_orig_pct": 93.33
+      },
+      "mode_a": {
+        "err_rate_pct": 2.083,
+        "total_decode_ms": 2809.14,
+        "total_e2e_ms": 3564.77,
+        "mean_e2e_ms": 118.83,
+        "x_realtime": 58.99,
+        "total_fwd_passes": 226,
+        "mean_fwd_passes": 7.53,
+        "total_gen_tokens": 461,
+        "tok_per_fwd_pass": 2.04,
+        "finalization_latency_ms": {
+          "mean": 118.83,
+          "p50": 100.3,
+          "p90": 200.12,
+          "p95": 211.92
+        },
+        "decode_latency_ms": {
+          "mean": 93.64,
+          "p50": 78.37,
+          "p90": 173.86,
+          "p95": 176.75
+        },
+        "accepted_draft_tokens": 265,
+        "accepted_pct": 57.48,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 93.33,
+        "exact_match_count": "28/30",
+        "decoder_speedup": 1.703,
+        "e2e_concurrent_speedup": 1.554,
+        "e2e_serial_speedup": 0.757,
+        "fwd_pass_reduction_pct": 53.78
+      },
+      "mode_b": {
+        "err_rate_pct": 2.083,
+        "total_decode_ms": 2315.41,
+        "total_e2e_ms": 3071.05,
+        "mean_e2e_ms": 102.37,
+        "x_realtime": 68.47,
+        "total_fwd_passes": 126,
+        "mean_fwd_passes": 4.2,
+        "total_gen_tokens": 460,
+        "tok_per_fwd_pass": 3.65,
+        "finalization_latency_ms": {
+          "mean": 102.37,
+          "p50": 78.61,
+          "p90": 188.04,
+          "p95": 206.41
+        },
+        "decode_latency_ms": {
+          "mean": 77.18,
+          "p50": 52.76,
+          "p90": 166.48,
+          "p95": 173.25
+        },
+        "accepted_draft_tokens": 364,
+        "accepted_pct": 79.13,
+        "mean_verify_rounds": 2.4,
+        "exact_match_pct": 96.67,
+        "exact_match_count": "29/30",
+        "decoder_speedup": 2.066,
+        "e2e_concurrent_speedup": 1.804,
+        "e2e_serial_speedup": 0.811,
+        "fwd_pass_reduction_pct": 74.23
+      }
+    },
+    "cn_codeswitch": {
+      "n": 30,
+      "total_audio_sec": 212.29,
+      "total_front_ms": 758.5,
+      "total_tiny_ms": 4281.64,
+      "baseline": {
+        "err_rate_pct": 7.681,
+        "total_decode_ms": 6558.28,
+        "total_e2e_ms": 7316.77,
+        "mean_e2e_ms": 243.89,
+        "x_realtime": 29.01,
+        "total_fwd_passes": 713,
+        "mean_fwd_passes": 23.77,
+        "total_gen_tokens": 683,
+        "tok_per_fwd_pass": 0.96,
+        "finalization_latency_ms": {
+          "mean": 243.89,
+          "p50": 235.09,
+          "p90": 313.54,
+          "p95": 326.99
+        },
+        "decode_latency_ms": {
+          "mean": 218.61,
+          "p50": 211.03,
+          "p90": 283.75,
+          "p95": 297.67
+        },
+        "exact_vs_orig_pct": 100
+      },
+      "mode_a": {
+        "err_rate_pct": 7.681,
+        "total_decode_ms": 4769.9,
+        "total_e2e_ms": 5528.4,
+        "mean_e2e_ms": 184.28,
+        "x_realtime": 38.4,
+        "total_fwd_passes": 469,
+        "mean_fwd_passes": 15.63,
+        "total_gen_tokens": 683,
+        "tok_per_fwd_pass": 1.46,
+        "finalization_latency_ms": {
+          "mean": 184.28,
+          "p50": 180.12,
+          "p90": 297.01,
+          "p95": 319.82
+        },
+        "decode_latency_ms": {
+          "mean": 159,
+          "p50": 157.51,
+          "p90": 263.58,
+          "p95": 289.25
+        },
+        "accepted_draft_tokens": 244,
+        "accepted_pct": 35.72,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 93.33,
+        "exact_match_count": "28/30",
+        "decoder_speedup": 1.375,
+        "e2e_concurrent_speedup": 1.323,
+        "e2e_serial_speedup": 0.746,
+        "fwd_pass_reduction_pct": 34.22
+      },
+      "mode_b": {
+        "err_rate_pct": 7.681,
+        "total_decode_ms": 4777.64,
+        "total_e2e_ms": 5536.13,
+        "mean_e2e_ms": 184.54,
+        "x_realtime": 38.35,
+        "total_fwd_passes": 413,
+        "mean_fwd_passes": 13.77,
+        "total_gen_tokens": 684,
+        "tok_per_fwd_pass": 1.66,
+        "finalization_latency_ms": {
+          "mean": 184.54,
+          "p50": 185.85,
+          "p90": 311.41,
+          "p95": 330.56
+        },
+        "decode_latency_ms": {
+          "mean": 159.25,
+          "p50": 163.41,
+          "p90": 278.91,
+          "p95": 300.3
+        },
+        "accepted_draft_tokens": 301,
+        "accepted_pct": 44.01,
+        "mean_verify_rounds": 2.83,
+        "exact_match_pct": 96.67,
+        "exact_match_count": "29/30",
+        "decoder_speedup": 1.373,
+        "e2e_concurrent_speedup": 1.322,
+        "e2e_serial_speedup": 0.745,
+        "fwd_pass_reduction_pct": 42.08
+      }
+    },
+    "cn_meeting": {
+      "n": 30,
+      "total_audio_sec": 255.27,
+      "total_front_ms": 872.88,
+      "total_tiny_ms": 4742.19,
+      "baseline": {
+        "err_rate_pct": 4.465,
+        "total_decode_ms": 7962.07,
+        "total_e2e_ms": 8834.96,
+        "mean_e2e_ms": 294.5,
+        "x_realtime": 28.89,
+        "total_fwd_passes": 874,
+        "mean_fwd_passes": 29.13,
+        "total_gen_tokens": 844,
+        "tok_per_fwd_pass": 0.97,
+        "finalization_latency_ms": {
+          "mean": 294.5,
+          "p50": 261.72,
+          "p90": 402.85,
+          "p95": 473.87
+        },
+        "decode_latency_ms": {
+          "mean": 265.4,
+          "p50": 233.14,
+          "p90": 370.62,
+          "p95": 434.73
+        },
+        "exact_vs_orig_pct": 100
+      },
+      "mode_a": {
+        "err_rate_pct": 4.465,
+        "total_decode_ms": 6332.04,
+        "total_e2e_ms": 7204.93,
+        "mean_e2e_ms": 240.16,
+        "x_realtime": 35.43,
+        "total_fwd_passes": 646,
+        "mean_fwd_passes": 21.53,
+        "total_gen_tokens": 842,
+        "tok_per_fwd_pass": 1.3,
+        "finalization_latency_ms": {
+          "mean": 240.16,
+          "p50": 199.06,
+          "p90": 349.68,
+          "p95": 430.96
+        },
+        "decode_latency_ms": {
+          "mean": 211.07,
+          "p50": 173.33,
+          "p90": 315.94,
+          "p95": 390.6
+        },
+        "accepted_draft_tokens": 226,
+        "accepted_pct": 26.84,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 93.33,
+        "exact_match_count": "28/30",
+        "decoder_speedup": 1.257,
+        "e2e_concurrent_speedup": 1.226,
+        "e2e_serial_speedup": 0.74,
+        "fwd_pass_reduction_pct": 26.09
+      },
+      "mode_b": {
+        "err_rate_pct": 4.465,
+        "total_decode_ms": 5507.75,
+        "total_e2e_ms": 6380.64,
+        "mean_e2e_ms": 212.69,
+        "x_realtime": 40.01,
+        "total_fwd_passes": 446,
+        "mean_fwd_passes": 14.87,
+        "total_gen_tokens": 842,
+        "tok_per_fwd_pass": 1.89,
+        "finalization_latency_ms": {
+          "mean": 212.69,
+          "p50": 196.33,
+          "p90": 354.8,
+          "p95": 374.78
+        },
+        "decode_latency_ms": {
+          "mean": 183.59,
+          "p50": 163.77,
+          "p90": 323.3,
+          "p95": 331.96
+        },
+        "accepted_draft_tokens": 426,
+        "accepted_pct": 50.59,
+        "mean_verify_rounds": 3.9,
+        "exact_match_pct": 90,
+        "exact_match_count": "27/30",
+        "decoder_speedup": 1.446,
+        "e2e_concurrent_speedup": 1.385,
+        "e2e_serial_speedup": 0.794,
+        "fwd_pass_reduction_pct": 48.97
+      }
+    },
+    "en_clean": {
+      "n": 30,
+      "total_audio_sec": 305.01,
+      "total_front_ms": 974.47,
+      "total_tiny_ms": 4210,
+      "baseline": {
+        "err_rate_pct": 2.2,
+        "total_decode_ms": 10056.87,
+        "total_e2e_ms": 11031.34,
+        "mean_e2e_ms": 367.71,
+        "x_realtime": 27.65,
+        "total_fwd_passes": 1113,
+        "mean_fwd_passes": 37.1,
+        "total_gen_tokens": 1083,
+        "tok_per_fwd_pass": 0.97,
+        "finalization_latency_ms": {
+          "mean": 367.71,
+          "p50": 339.73,
+          "p90": 547.24,
+          "p95": 638.96
+        },
+        "decode_latency_ms": {
+          "mean": 335.23,
+          "p50": 312.6,
+          "p90": 505.29,
+          "p95": 593.13
+        },
+        "exact_vs_orig_pct": 100
+      },
+      "mode_a": {
+        "err_rate_pct": 2.2,
+        "total_decode_ms": 5773.39,
+        "total_e2e_ms": 6747.86,
+        "mean_e2e_ms": 224.93,
+        "x_realtime": 45.2,
+        "total_fwd_passes": 542,
+        "mean_fwd_passes": 18.07,
+        "total_gen_tokens": 1082,
+        "tok_per_fwd_pass": 2,
+        "finalization_latency_ms": {
+          "mean": 224.93,
+          "p50": 178.6,
+          "p90": 422.12,
+          "p95": 542.01
+        },
+        "decode_latency_ms": {
+          "mean": 192.45,
+          "p50": 153.3,
+          "p90": 380.18,
+          "p95": 496.18
+        },
+        "accepted_draft_tokens": 570,
+        "accepted_pct": 52.68,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 96.67,
+        "exact_match_count": "29/30",
+        "decoder_speedup": 1.742,
+        "e2e_concurrent_speedup": 1.635,
+        "e2e_serial_speedup": 1.007,
+        "fwd_pass_reduction_pct": 51.3
+      },
+      "mode_b": {
+        "err_rate_pct": 2.2,
+        "total_decode_ms": 4172.08,
+        "total_e2e_ms": 5146.55,
+        "mean_e2e_ms": 171.55,
+        "x_realtime": 59.26,
+        "total_fwd_passes": 259,
+        "mean_fwd_passes": 8.63,
+        "total_gen_tokens": 1083,
+        "tok_per_fwd_pass": 4.18,
+        "finalization_latency_ms": {
+          "mean": 171.55,
+          "p50": 122.31,
+          "p90": 348.26,
+          "p95": 384.34
+        },
+        "decode_latency_ms": {
+          "mean": 139.07,
+          "p50": 84.67,
+          "p90": 320.01,
+          "p95": 344.36
+        },
+        "accepted_draft_tokens": 854,
+        "accepted_pct": 78.86,
+        "mean_verify_rounds": 3,
+        "exact_match_pct": 100,
+        "exact_match_count": "30/30",
+        "decoder_speedup": 2.411,
+        "e2e_concurrent_speedup": 2.143,
+        "e2e_serial_speedup": 1.179,
+        "fwd_pass_reduction_pct": 76.73
+      }
+    },
+    "en_finance": {
+      "n": 30,
+      "total_audio_sec": 258.12,
+      "total_front_ms": 870.49,
+      "total_tiny_ms": 4094.11,
+      "baseline": {
+        "err_rate_pct": 11.915,
+        "total_decode_ms": 8729.72,
+        "total_e2e_ms": 9600.2,
+        "mean_e2e_ms": 320.01,
+        "x_realtime": 26.89,
+        "total_fwd_passes": 967,
+        "mean_fwd_passes": 32.23,
+        "total_gen_tokens": 937,
+        "tok_per_fwd_pass": 0.97,
+        "finalization_latency_ms": {
+          "mean": 320.01,
+          "p50": 300.45,
+          "p90": 471.16,
+          "p95": 534.29
+        },
+        "decode_latency_ms": {
+          "mean": 290.99,
+          "p50": 269.69,
+          "p90": 429.1,
+          "p95": 496.69
+        },
+        "exact_vs_orig_pct": 93.33
+      },
+      "mode_a": {
+        "err_rate_pct": 11.915,
+        "total_decode_ms": 5741.81,
+        "total_e2e_ms": 6612.3,
+        "mean_e2e_ms": 220.41,
+        "x_realtime": 39.04,
+        "total_fwd_passes": 564,
+        "mean_fwd_passes": 18.8,
+        "total_gen_tokens": 937,
+        "tok_per_fwd_pass": 1.66,
+        "finalization_latency_ms": {
+          "mean": 220.41,
+          "p50": 198.85,
+          "p90": 402.56,
+          "p95": 451.07
+        },
+        "decode_latency_ms": {
+          "mean": 191.39,
+          "p50": 173.49,
+          "p90": 360.5,
+          "p95": 413.47
+        },
+        "accepted_draft_tokens": 403,
+        "accepted_pct": 43.01,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 100,
+        "exact_match_count": "30/30",
+        "decoder_speedup": 1.52,
+        "e2e_concurrent_speedup": 1.452,
+        "e2e_serial_speedup": 0.897,
+        "fwd_pass_reduction_pct": 41.68
+      },
+      "mode_b": {
+        "err_rate_pct": 11.915,
+        "total_decode_ms": 4668.73,
+        "total_e2e_ms": 5539.22,
+        "mean_e2e_ms": 184.64,
+        "x_realtime": 46.6,
+        "total_fwd_passes": 339,
+        "mean_fwd_passes": 11.3,
+        "total_gen_tokens": 937,
+        "tok_per_fwd_pass": 2.76,
+        "finalization_latency_ms": {
+          "mean": 184.64,
+          "p50": 142.81,
+          "p90": 318.76,
+          "p95": 452.3
+        },
+        "decode_latency_ms": {
+          "mean": 155.62,
+          "p50": 117.1,
+          "p90": 281.26,
+          "p95": 414.7
+        },
+        "accepted_draft_tokens": 628,
+        "accepted_pct": 67.02,
+        "mean_verify_rounds": 3.57,
+        "exact_match_pct": 100,
+        "exact_match_count": "30/30",
+        "decoder_speedup": 1.87,
+        "e2e_concurrent_speedup": 1.733,
+        "e2e_serial_speedup": 0.997,
+        "fwd_pass_reduction_pct": 64.94
+      }
+    },
+    "en_meeting": {
+      "n": 30,
+      "total_audio_sec": 211.44,
+      "total_front_ms": 787.76,
+      "total_tiny_ms": 3725.05,
+      "baseline": {
+        "err_rate_pct": 26.466,
+        "total_decode_ms": 7998.66,
+        "total_e2e_ms": 8786.41,
+        "mean_e2e_ms": 292.88,
+        "x_realtime": 24.06,
+        "total_fwd_passes": 892,
+        "mean_fwd_passes": 29.73,
+        "total_gen_tokens": 862,
+        "tok_per_fwd_pass": 0.97,
+        "finalization_latency_ms": {
+          "mean": 292.88,
+          "p50": 276.03,
+          "p90": 365.18,
+          "p95": 431.05
+        },
+        "decode_latency_ms": {
+          "mean": 266.62,
+          "p50": 252.46,
+          "p90": 341.22,
+          "p95": 399.85
+        },
+        "exact_vs_orig_pct": 86.67
+      },
+      "mode_a": {
+        "err_rate_pct": 26.917,
+        "total_decode_ms": 6741.97,
+        "total_e2e_ms": 7529.72,
+        "mean_e2e_ms": 250.99,
+        "x_realtime": 28.08,
+        "total_fwd_passes": 719,
+        "mean_fwd_passes": 23.97,
+        "total_gen_tokens": 859,
+        "tok_per_fwd_pass": 1.19,
+        "finalization_latency_ms": {
+          "mean": 250.99,
+          "p50": 241.89,
+          "p90": 330.32,
+          "p95": 409.54
+        },
+        "decode_latency_ms": {
+          "mean": 224.73,
+          "p50": 217.92,
+          "p90": 300.18,
+          "p95": 374.38
+        },
+        "accepted_draft_tokens": 170,
+        "accepted_pct": 19.79,
+        "mean_verify_rounds": 1,
+        "exact_match_pct": 93.33,
+        "exact_match_count": "28/30",
+        "decoder_speedup": 1.186,
+        "e2e_concurrent_speedup": 1.167,
+        "e2e_serial_speedup": 0.781,
+        "fwd_pass_reduction_pct": 19.39
+      },
+      "mode_b": {
+        "err_rate_pct": 26.767,
+        "total_decode_ms": 6625.74,
+        "total_e2e_ms": 7413.49,
+        "mean_e2e_ms": 247.12,
+        "x_realtime": 28.52,
+        "total_fwd_passes": 642,
+        "mean_fwd_passes": 21.4,
+        "total_gen_tokens": 864,
+        "tok_per_fwd_pass": 1.35,
+        "finalization_latency_ms": {
+          "mean": 247.12,
+          "p50": 248.66,
+          "p90": 350.07,
+          "p95": 433.67
+        },
+        "decode_latency_ms": {
+          "mean": 220.86,
+          "p50": 221.39,
+          "p90": 319.93,
+          "p95": 400.22
+        },
+        "accepted_draft_tokens": 252,
+        "accepted_pct": 29.17,
+        "mean_verify_rounds": 2.83,
+        "exact_match_pct": 96.67,
+        "exact_match_count": "29/30",
+        "decoder_speedup": 1.207,
+        "e2e_concurrent_speedup": 1.185,
+        "e2e_serial_speedup": 0.789,
+        "fwd_pass_reduction_pct": 28.03
+      }
+    }
+  },
+  "diff_samples_mode_b": [
+    {
+      "id": "cn_clean_0028",
+      "scenario": "cn_clean",
+      "base": "为环境保护提供更加完备有效的法制保障。",
+      "mode_b": "为环境保护提供更加完备、有效的法治保障。"
+    },
+    {
+      "id": "cn_codeswitch_0074",
+      "scenario": "cn_codeswitch",
+      "base": "我这个我这个 self driving car，它的安全性能是有百分之九十五。",
+      "mode_b": "我这个，我这个 self driving car，它的安全性能是有百分之九十五。"
+    },
+    {
+      "id": "cn_meeting_0111",
+      "scenario": "cn_meeting",
+      "base": "那，如果这个A就是当时认了，但是过了一段时间。",
+      "mode_b": "那如果这个A就是当时认了，但是过了一段时间。"
+    },
+    {
+      "id": "cn_meeting_0102",
+      "scenario": "cn_meeting",
+      "base": "现在那个，现在你们那个就不是现在不都高中毕业吗？所以他们定制的款式一般都是在西装这个方面。他们有没有提出什么意见、要求之类的？",
+      "mode_b": "现在那个，现在你们那个就不是现在不都高中毕业吗？所以他们定制的款式一般都是在西装这个方面，他们有没有提出什么意见、要求之类的？"
+    },
+    {
+      "id": "cn_meeting_0076",
+      "scenario": "cn_meeting",
+      "base": "建设一下这些项目呀什么的，然后这个客户更好的留下来。咱们不一定非要开发家具，比如说建建小家具啊，什么什么那个推推车呀，呃，橱啊、柜啊的那种小的凳子、桌子什么的，咱们也可以往这些项目开发一下。",
+      "mode_b": "建设一下这些项目呀什么的，然后这个客户更好的留下来。咱们不一定非要开发家具，比如说建建小家具啊，什么什么那个推推车呀，呃，橱啊柜啊的那种小的凳子、桌子什么的，咱们也可以往这些项目开发一下。"
+    },
+    {
+      "id": "en_meeting_0095",
+      "scenario": "en_meeting",
+      "base": "We can probably do that ourselves, and just sort of BDB. You know, just do a. There is, yeah, in in one of the.",
+      "mode_b": "We can probably do that ourselves, and just sort of BDB. You know, just do a. There is um, yeah, in in in one of the."
+    }
+  ]
+}
